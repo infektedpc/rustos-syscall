@@ -97,6 +97,11 @@ pub const ERR_SRCH: i64 = -3;
 pub const ERR_BADF: i64 = -9;
 /// EAGAIN: try again (would block — empty mailbox, full mailbox).
 pub const ERR_AGAIN: i64 = -11;
+/// ENOMEM: out of memory (a `spawn` whose program could not be
+/// mapped, or whose frame allocation failed). Added in Batch 13:
+/// `spawn` is the first syscall that can run the machine out of
+/// memory, so it is the first that needs the number.
+pub const ERR_NOMEM: i64 = -12;
 /// EFAULT: bad address (null or unmapped buffer).
 pub const ERR_FAULT: i64 = -14;
 /// EINVAL: invalid argument (oversize buffer, message too long,
